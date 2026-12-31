@@ -1,3 +1,9 @@
+1.0.3 2026-12-30
+  - README, section at the end: the release's D.epoch table does hold the per-trial item, stimulus onset and speech onset/offset (all 3057 trials; phonetic code for 3044); only lexical status is missing.
+  - Add per-trial item, phonetic code and speech timing to the events
+  - ieeg.json (26 files): RecordingType epoched -> discontinuous.
+  - This version combines pull requests 3 and 4.
+
 1.0.2 2026-10-16
   - Restore the descriptive dataset Name recorded in the v1.0.0 history. Update generated metadata title and source hash.
 
