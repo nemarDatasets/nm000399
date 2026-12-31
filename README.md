@@ -30,7 +30,7 @@ recordings: notch-filtered, resampled to 1 kHz, low-pass 400 Hz, high-pass 2 Hz 
   union of the covered time is shorter because of the overlap). `events.tsv` gives each trial's segment position, its
   original start/end time on the authors' clock, and membership in the authors' bad-trial lists
   (badtrial_final, codingbad_idx, quanbad_idx, visobad_idx, partialtrial_idx). No trial was removed.
-- Per-trial labels are in the release but not in `events.tsv`: the `D.epoch` MATLAB table of every file (sourcedata) gives,
+- Per-trial labels are in `events.tsv` since 1.0.3. They come from the `D.epoch` MATLAB table of every file (sourcedata), which gives,
   for all 3057 trials, the item read (`word`), the stimulus onset (`stimulus_starts`, 2 s after the trial start `starts`)
   and the speech onset and offset (`onset_word`, `offset_word`), in seconds on the `D.time` clock (`source_time_start` in
   `events.tsv`); also a phonetic code (`phoneticCode`, 3044 trials) and articulation-error notes (`err_*`, 394 trials).
