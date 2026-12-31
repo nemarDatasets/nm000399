@@ -30,12 +30,9 @@ recordings: notch-filtered, resampled to 1 kHz, low-pass 400 Hz, high-pass 2 Hz 
   union of the covered time is shorter because of the overlap). `events.tsv` gives each trial's segment position, its
   original start/end time on the authors' clock, and membership in the authors' bad-trial lists
   (badtrial_final, codingbad_idx, quanbad_idx, visobad_idx, partialtrial_idx). No trial was removed.
-- Per-trial labels are in `events.tsv` since 1.0.3. They come from the `D.epoch` MATLAB table of every file (sourcedata), which gives,
-  for all 3057 trials, the item read (`word`), the stimulus onset (`stimulus_starts`, 2 s after the trial start `starts`)
-  and the speech onset and offset (`onset_word`, `offset_word`), in seconds on the `D.time` clock (`source_time_start` in
-  `events.tsv`); also a phonetic code (`phoneticCode`, 3044 trials) and articulation-error notes (`err_*`, 394 trials).
-  Lexical status (word/nonword) is not released; the article states that each session used one of four 120-item lists
-  whose first 60 items alternate words and nonwords and whose last 60 repeat the nonwords.
+- The release has NO per-trial stimulus identity, lexical status (word/nonword) or speech onset/offset; the article
+  states that each session used one of four 120-item lists whose first 60 items alternate words and nonwords and
+  whose last 60 repeat the nonwords, but the list order per session is not released.
 - Contacts: `macro_a/c/p/m` (mapping-track macro rings) or `dbs_01`..`dbs_08` (DBS lead contacts; 01-04 left,
   05-08 right). Electrode coordinates per session (`space-MNI152NLin2009bAsym_electrodes.tsv`) come from
   contact_info.mat (Lead-DBS, MNI ICBM152 NLIN 2009b per the article); matched for
@@ -74,11 +71,13 @@ The column `atlas_label_AAL3` of each `*_space-MNI152NLin2009bAsym_electrodes.ts
 The 26 data files were marked `RecordingType` epoched without `EpochLength`. They hold the authors' trials back to back as BrainVision segments ('New Segment' markers, 3057 segments) of DIFFERENT lengths (3064-15944 samples), so no fixed `EpochLength` exists and `read_epochs_bids` cannot cut them. `RecordingType` is now discontinuous: `read_raw_bids` loads each file, the segment starts stay as annotations and `events.tsv` gives each trial's position and original times.
 
 ## Per-trial labels in events.tsv (30 Oct 2026)
+This section corrects the text above; the text above is kept as published.
+
 Since 30 Oct 2026, `events.tsv` carries the per-trial content of the source table `D.epoch` (decoded with mat-io from
 the MAT files in `sourcedata/`): the item read (`word`), its list position (`list_item`), the phonetic transcription
 (`phonetic_code`, 3044 of 3057 trials), articulation notes (`err_cons1`, `err_vowel`, `err_cons2`), and the stimulus
 onset, speech onset/offset and vowel onset/offset converted to seconds of the file (`onset + (t - source_time_start)`).
 One speech offset (a partial trial) lies outside its stored segment and is n/a (`timing_note`). The free-text comment
 columns of `D.epoch` are not copied. Lexical status (word/nonword) is not in the release. Code:
-`code/fix-20261030_depoch_to_events.py`. This supersedes any statement above that these labels are only in
-`sourcedata/`.
+`code/fix-20261030_depoch_to_events.py`. This replaces the statements above that the
+release has no per-trial identity or speech timing.
