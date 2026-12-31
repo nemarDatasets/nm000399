@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Thalamic local field potentials during reading aloud of words and nonwords (Wang et al., 2022): 11 essential tremor patients, DBS surgery (derivative: preprocessed epochs)",
-  "description": "Thalamic local field potentials recorded from the ventral lateral thalamus of 11 essential tremor patients during awake deep brain stimulation (DBS) lead implantation. Patients read aloud consonant-vowel-consonant words and nonwords. Recordings came from mapping-track macroelectrodes or the implanted DBS lead. This derivative release contains the authors' preprocessed, epoched signals (notch-filtered, resampled to 1 kHz, band-limited 2-400 Hz), repackaged in BIDS iEEG format with MNI contact coordinates.",
-  "methods_description": "Recordings were made intraoperatively with a Neuro Omega system (Alpha Omega; 44 kHz) from mapping-electrode macro rings in 4 patients, and with a Ripple Grapevine processor (30 kHz) from Medtronic 3387 DBS leads in 7 patients. Contacts were localized with Lead-DBS and normalized to MNI ICBM152 NLIN 2009b. Preprocessing by the authors included notch filtering, resampling to 1 kHz, 2-400 Hz band-pass filtering, and epoching around each trial.",
+  "description": "Preprocessed, epoched local field potentials recorded from the ventral lateral thalamus of 11 essential tremor patients during awake deep brain stimulation (DBS) lead implantation. Patients read aloud consonant-vowel-consonant words and nonwords while recordings were made from mapping-electrode macro rings or implanted DBS leads. This derivative repackages the authors' Dryad release into BIDS iEEG format, with per-trial events and MNI contact coordinates, to study thalamic processing of lexical status during speech production.",
+  "methods_description": "Recordings were made intraoperatively in 4 patients with Neuro Omega macroelectrode rings during subcortical mapping (44 kHz) and in 7 patients with Medtronic 3387 DBS leads using a Ripple Grapevine processor (30 kHz). The authors' preprocessing applied a 60 Hz notch filter, resampling to 1 kHz, a 400 Hz low-pass and a 2 Hz high-pass, then epoching and bad-trial marking. Trials were written back-to-back as BrainVision segments. Contacts were localized with Lead-DBS and normalized to MNI ICBM152 NLIN 2009b.",
   "license": "CC0-1.0",
   "dataset_type": "derivative",
   "authors": {
@@ -63,6 +63,9 @@
     },
     {
       "term": "lexical status"
+    },
+    {
+      "term": "speech production"
     }
   ],
   "related_identifiers": [
@@ -110,8 +113,7 @@
       "funder_name": "Hamot Health Foundation"
     },
     {
-      "funder_name": "University of Pittsburgh Brain Institute",
-      "award_title": "NeuroDiscovery Pilot Research Award"
+      "funder_name": "University of Pittsburgh Brain Institute NeuroDiscovery Pilot Research Award"
     },
     {
       "funder_name": "University of Pittsburgh-Tsinghua University Scholars Program"
@@ -133,8 +135,7 @@
     ".py",
     ".tsv",
     ".vhdr",
-    ".vmrk",
-    ".yml"
+    ".vmrk"
   ],
-  "source_hash": "17cb7736c6723a09733aaa983decfcd57170ace7f54a7c2cf2da72ab31ec240b"
+  "source_hash": "e7326f1ff9f08e510f569ddb6d281f7e2919dcc643f9f26f6570e0a3100b65a9"
 }
